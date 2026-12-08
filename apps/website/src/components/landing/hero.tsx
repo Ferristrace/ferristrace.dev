@@ -9,10 +9,10 @@ const places = ['in the trace.', 'in the cluster.', 'in the LLM call.', 'in the 
 
 /**
  * The selected error row of the screenshot, as fractions of the image:
- * measured on public/screenshots/trace-*.png (2880 × 2520, x 186–2037,
- * y 562–623). Re-measure when the screenshots change.
+ * measured on public/screenshots/trace-*.png (2880 × 2520, x 506–2014,
+ * y 938–1002). Re-measure when the screenshots change.
  */
-const ERROR_ROW = { left: 0.0646, top: 0.223, width: 0.6431, height: 0.0246 }
+const ERROR_ROW = { left: 0.1757, top: 0.3722, width: 0.5236, height: 0.0254 }
 
 /**
  * A little depth on scroll: the screenshot climbs a bit faster than the band

@@ -1,6 +1,6 @@
 ---
 title: Home, navigation & shortcuts
-description: Navigate FerrisTrace with the Overview hub, global scope pickers, command palette, keyboard shortcuts, and mobile PWA.
+description: Navigate FerrisTrace with the Overview hub, the sidebar, global scope pickers, command palette, keyboard shortcuts, and mobile PWA.
 icon: compass
 order: 1
 ---
@@ -17,6 +17,41 @@ Opening `/` lands on **Overview**, scoped to your active organisation, project, 
 - **Recent changes** — Recent service releases and CI/CD deploy markers in the window so you can immediately correlate an error spike with a rollout.
 - **Key figures & service table** — Request throughput, error rate, and latency percentiles across active services, clicking directly into a service or its failing traces.
 - **Empty-project onboarding** — When a project has received no telemetry yet, Home displays ready-to-copy OTLP setup snippets for your project.
+
+## Sidebar
+
+The sidebar on the left lists every page, grouped into sections:
+
+| Section | Pages |
+| --- | --- |
+| **Home** | Overview, AI |
+| **Alerts** | Rules, On-call |
+| **Incidents** | Incidents, Insights, Issues, Status page |
+| **Dashboards** | Dashboards |
+| **Services** | Services, Service map, Releases, Requests, Jobs, Cache, Queries, System metrics |
+| **Logs** | Logs |
+| **Traces** | Traces |
+| **Metrics** | Metrics |
+| **Infrastructure** | Overview, Kubernetes |
+| **Cost** | Cost |
+
+The sections from **Services** to **Cost** sit under an *Explore* heading. **Settings** and the account menu sit at the bottom of the sidebar. The account menu holds notifications, your profile, the theme (System, Light, Dark), the keyboard shortcuts and sign-out.
+
+The sidebar has two states. Press **`[`** to switch between them, or use the button next to the logo. FerrisTrace remembers your choice in this browser.
+
+- **Open** — Shows section names and the *Explore* heading. A section with several pages expands to list them. The section of the page you are on opens on its own; click any section to fold or unfold it.
+- **Collapsed** — Shows icons only. Hover a section to see its name and its pages in a flyout.
+
+Red counters show what needs attention: firing alert rules on **Rules**, open incidents on **Incidents**, and unresolved or regressed issues on **Issues**. When a section is folded or collapsed, its counter adds up the counters of its pages.
+
+On a page that belongs to a section with several pages, tabs above the content let you move between the pages of that section.
+
+<Screenshot
+  src="/screenshots/overview-light.png"
+  darkSrc="/screenshots/overview-dark.png"
+  alt="FerrisTrace Overview with the sidebar open"
+  caption="Overview, with the sidebar open and the Home section expanded."
+/>
 
 ## Global scope & time window
 
@@ -36,6 +71,7 @@ Press **`⌘K`** (`Ctrl+K` on Windows/Linux) or **`/`** from anywhere outside an
 | --- | --- |
 | `⌘K` / `Ctrl+K` or `/` | Open the command palette |
 | `?` | Show keyboard shortcuts dialog |
+| `[` | Open or collapse the sidebar |
 | `g` then `o` | Go to **Overview** (`/`) |
 | `g` then `c` | Go to **AI / LLM observability** (`/ai`) |
 | `g` then `a` | Go to **Alert rules** (`/alerts`) |
@@ -60,7 +96,7 @@ Press **`⌘K`** (`Ctrl+K` on Windows/Linux) or **`/`** from anywhere outside an
 
 ## Progressive Web App (PWA) & mobile on-call
 
-FerrisTrace ships with a web app manifest and service worker so you can install it to a desktop dock or phone home screen. On phones, the left rail collapses into bottom mobile tabs and the incident view caches critical state to remain readable over degraded cellular connections.
+FerrisTrace ships with a web app manifest and service worker so you can install it to a desktop dock or phone home screen. On phones, the sidebar is replaced by tabs at the bottom of the screen (Home, Incidents, Services, Traces, and **More** for every other page), and the incident view caches critical state to remain readable over degraded cellular connections.
 
 <Callout type="note">
 Every route in the web application reads live backend APIs except **Settings > Preferences** (`/settings/preferences`), which is marked as a UI preview placeholder in this release.
