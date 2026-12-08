@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { PixelSprite } from '../pixel/pixel-sprite'
 import { cometCrab } from '../pixel/sprites'
 import { products, solutionsBySize, solutionsByTeam } from './catalog'
+import { DiscordMark } from './discord-mark'
 import { GithubMark } from './github-mark'
 import { NavMenu, NavMenuGroup } from './nav-menu'
 import { ThemeRow, ThemeToggle } from './theme-toggle'
@@ -97,6 +98,16 @@ export function SiteHeader({ current }: SiteHeaderProps = {}) {
             <GithubMark />
             GitHub
           </a>
+          <a
+            href={links.discord}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label="Discord"
+            title="Discord"
+            className="hidden items-center border-l border-border px-3.5 text-muted-foreground transition-colors hover:text-foreground lg:flex"
+          >
+            <DiscordMark />
+          </a>
           <div className="hidden items-center border-l border-border px-1.5 sm:flex">
             <ThemeToggle />
           </div>
@@ -142,7 +153,11 @@ export function SiteHeader({ current }: SiteHeaderProps = {}) {
             className="border-b border-border"
           />
           <ul>
-            {[...plainLinks, { section: 'docs' as const, label: 'GitHub', href: links.github }].map(
+            {[
+              ...plainLinks,
+              { section: 'docs' as const, label: 'GitHub', href: links.github },
+              { section: 'docs' as const, label: 'Discord', href: links.discord },
+            ].map(
               (link) => (
                 <li key={link.label}>
                   <a
