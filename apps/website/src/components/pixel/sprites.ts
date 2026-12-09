@@ -29,7 +29,7 @@ export const cometCrab: Sprite = {
     '.............',
     '......D...D..',
     '.....DD...DD.',
-    '.....D.E.E.D.',
+    '.....DWEWEWD.',
     'YYY..DOOOOOD.',
     '.BBBOOOOOOOOO',
     'CCC..OOOOOOO.',

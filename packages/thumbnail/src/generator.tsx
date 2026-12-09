@@ -35,7 +35,7 @@ const CRAB_ROWS = [
   '.............',
   '......D...D..',
   '.....DD...DD.',
-  '.....D.E.E.D.',
+  '.....DWEWEWD.',
   'YYY..DOOOOOD.',
   '.BBBOOOOOOOOO',
   'CCC..OOOOOOO.',
@@ -46,6 +46,7 @@ const CRAB_PALETTE: Record<string, string> = {
   O: '#6366f1',
   Y: '#a5b4fc',
   E: '#0c0c0e',
+  W: '#f5f5f4',
   B: '#2fb394',
   C: '#e8893c',
 }
