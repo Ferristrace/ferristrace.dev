@@ -28,6 +28,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          package-manager-cache: false
       - run: node scripts/sync-changelog.mjs
       - name: Commit the snapshot when it changed
         run: |

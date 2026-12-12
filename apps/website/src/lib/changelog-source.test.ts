@@ -19,9 +19,11 @@ async function load(sourceUrl: string): Promise<ChangelogSource> {
 }
 
 const hadSnapshot = existsSync(SNAPSHOT)
+const snapshot = hadSnapshot ? readFileSync(SNAPSHOT, 'utf8') : null
 
 afterEach(() => {
-  if (!hadSnapshot && existsSync(SNAPSHOT)) rmSync(SNAPSHOT)
+  if (snapshot !== null) writeFileSync(SNAPSHOT, snapshot)
+  else if (existsSync(SNAPSHOT)) rmSync(SNAPSHOT)
   delete process.env.CHANGELOG_SOURCE_URL
 })
 
