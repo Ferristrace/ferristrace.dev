@@ -197,7 +197,7 @@ jobs:
   # GitOps: the commit that ArgoCD reacts to. Only for main, never for tags.
   update-values:
     needs: [gate, push-manifest]
-    if: github.event_name == 'push' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    if: needs.gate.outputs.push == 'true' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     permissions:
       contents: write
