@@ -1,8 +1,8 @@
 # Keeps the snapshot of the core repository's CHANGELOG.md in sync.
 #
 # The site fetches the core file at build time, so a release is visible on the
-# next build. This workflow commits the snapshot it falls back to, and the
-# resulting push triggers the deploy.
+# next build. This workflow commits the snapshot it falls back to, then starts
+# the deploy itself: a push made with GITHUB_TOKEN never triggers a workflow.
 #
 # From the core repository, on release:
 #   gh api repos/Ferristrace/ferristrace.dev/dispatches \
@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sync:
@@ -31,6 +32,7 @@ jobs:
           package-manager-cache: false
       - run: node scripts/sync-changelog.mjs
       - name: Commit the snapshot when it changed
+        id: commit
         run: |
           if git diff --quiet -- CHANGELOG.md; then
             echo "No changelog change to commit."
@@ -41,3 +43,9 @@ jobs:
           git add CHANGELOG.md
           git commit -m "chore: sync CHANGELOG.md from the core repository"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Deploy the site with the new changelog
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run docker.yaml --ref "${{ github.event.repository.default_branch }}" -f push=true
